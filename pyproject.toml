@@ -1,0 +1,20 @@
+[project]
+name = "comfyui-jointeddoll"
+description = "Jointed Doll: turns the people in a video or picture into ball-jointed dolls. Video in, finished doll film out, with the original sound. Several people, everybody keeps an own color; three doll styles; only the lead if you like; long videos part by part. Built on ComfyUI's own SAM 3.1 and SAM 3D Body nodes."
+version = "0.3.4"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "YJ" }]
+requires-python = ">=3.10"
+dependencies = []  # nothing beyond a standard ComfyUI install
+classifiers = [
+    "Operating System :: OS Independent",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+]
+
+[project.urls]
+Repository = "https://github.com/1113800942/ComfyUI-JointedDoll"
+"Bug Tracker" = "https://github.com/1113800942/ComfyUI-JointedDoll/issues"
+
+[tool.comfy]
+PublisherId = "yj1113800942"
+DisplayName = "Jointed Doll"

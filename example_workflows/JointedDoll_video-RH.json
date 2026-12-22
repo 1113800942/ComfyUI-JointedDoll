@@ -1,0 +1,1507 @@
+{
+ "id": "e5ec1b88-1580-5cc3-9458-0710a13067cf",
+ "revision": 0,
+ "last_node_id": 29,
+ "last_link_id": 25,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadVideo",
+   "pos": [
+    0,
+    80
+   ],
+   "size": [
+    600,
+    600
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "",
+    "upload": "image"
+   },
+   "title": "Load your video",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 2,
+   "type": "Video Slice",
+   "pos": [
+    0,
+    740
+   ],
+   "size": [
+    600,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      5,
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Video Slice",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    0,
+    false
+   ],
+   "widgets_values_named": {
+    "start_time": 0,
+    "duration": 0,
+    "strict_duration": false
+   },
+   "title": "Trim: duration 0 = whole video",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 5,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    680,
+    80
+   ],
+   "size": [
+    460,
+    150
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      11
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "sam3.1_multiplex_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+      "directory": "checkpoints"
+     }
+    ]
+   },
+   "widgets_values": [
+    "sam3.1_multiplex_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+   },
+   "title": "SAM 3.1: finds and follows people",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 6,
+   "type": "SAM3DBody_Loader",
+   "pos": [
+    680,
+    290
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "sam3d_body_model",
+     "type": "SAM3D_BODY_MODEL",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SAM3DBody_Loader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "sam_3d_body_dinov3_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/sam-3d-body/resolve/main/detection/sam_3d_body_dinov3_bf16.safetensors",
+      "directory": "detection"
+     }
+    ]
+   },
+   "widgets_values": [
+    "sam_3d_body_dinov3_bf16.safetensors"
+   ],
+   "widgets_values_named": {
+    "model_file": "sam_3d_body_dinov3_bf16.safetensors"
+   },
+   "title": "SAM 3D Body: 3D pose of each person",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 7,
+   "type": "LoadMoGeModel",
+   "pos": [
+    680,
+    460
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MOGE_MODEL",
+     "type": "MOGE_MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadMoGeModel",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "moge_2_vitl_normal_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+      "directory": "geometry_estimation"
+     }
+    ]
+   },
+   "widgets_values": [
+    "moge_2_vitl_normal_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "model_name": "moge_2_vitl_normal_fp16.safetensors"
+   },
+   "title": "MoGe: camera angle",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 8,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1220,
+    80
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": 22,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "person"
+   ],
+   "widgets_values_named": {
+    "text": "person"
+   },
+   "title": "What to look for"
+  },
+  {
+   "id": 3,
+   "type": "Video Slice",
+   "pos": [
+    1220,
+    250
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Video Slice",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    0.05,
+    false
+   ],
+   "widgets_values_named": {
+    "start_time": 0,
+    "duration": 0.05,
+    "strict_duration": false
+   },
+   "title": "First moment only: the camera needs no more"
+  },
+  {
+   "id": 4,
+   "type": "GetVideoComponents",
+   "pos": [
+    1220,
+    440
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": []
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "name": "bit_depth",
+     "type": "COMBO",
+     "links": []
+    },
+    {
+     "name": "color_space",
+     "type": "COMBO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GetVideoComponents",
+    "cnr_id": "comfy-core"
+   }
+  },
+  {
+   "id": 10,
+   "type": "ImageFromBatch",
+   "pos": [
+    1220,
+    650
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "batch_index": 0,
+    "length": 1
+   },
+   "title": "One frame"
+  },
+  {
+   "id": 17,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    1220,
+    820
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "area",
+    1.0,
+    8
+   ],
+   "widgets_values_named": {
+    "upscale_method": "area",
+    "megapixels": 1.0,
+    "resolution_steps": 8
+   }
+  },
+  {
+   "id": 11,
+   "type": "MoGeInference",
+   "pos": [
+    1220,
+    1010
+   ],
+   "size": [
+    400,
+    240
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "moge_model",
+     "type": "MOGE_MODEL",
+     "link": 2
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "moge_geometry",
+     "type": "MOGE_GEOMETRY",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MoGeInference",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    9,
+    0,
+    1,
+    true,
+    true,
+    3
+   ],
+   "widgets_values_named": {
+    "resolution_level": 9,
+    "fov_x_degrees": 0,
+    "batch_size": 1,
+    "force_projection": true,
+    "apply_mask": true,
+    "refine_steps": 3
+   }
+  },
+  {
+   "id": 12,
+   "type": "MoGeGeometryToFOV",
+   "pos": [
+    1220,
+    1310
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "moge_geometry",
+     "type": "MOGE_GEOMETRY",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "fov",
+     "type": "FLOAT",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "focal_pixels",
+     "type": "FLOAT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MoGeGeometryToFOV",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "vertical",
+    "degrees"
+   ],
+   "widgets_values_named": {
+    "axis": "vertical",
+    "unit": "degrees"
+   }
+  },
+  {
+   "id": 13,
+   "type": "JointedDollMotion",
+   "pos": [
+    1700,
+    80
+   ],
+   "size": [
+    420,
+    340
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 10
+    },
+    {
+     "name": "sam3_model",
+     "type": "MODEL",
+     "link": 11
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "name": "sam3d_body_model",
+     "type": "SAM3D_BODY_MODEL",
+     "link": 13
+    },
+    {
+     "name": "fov",
+     "type": "FLOAT",
+     "link": 14,
+     "widget": {
+      "name": "fov"
+     }
+    },
+    {
+     "name": "megapixels",
+     "type": "FLOAT",
+     "link": 17,
+     "widget": {
+      "name": "megapixels"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "motion",
+     "type": "JOINTED_DOLL_MOTION",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JointedDollMotion"
+   },
+   "widgets_values": [
+    0,
+    1.0,
+    0,
+    0.7,
+    32,
+    true
+   ],
+   "widgets_values_named": {
+    "fov": 0,
+    "megapixels": 1.0,
+    "max_seconds": 0,
+    "detection_threshold": 0.7,
+    "max_objects": 32,
+    "hand_refinement": true
+   },
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 14,
+   "type": "JointedDollVideo",
+   "pos": [
+    1700,
+    480
+   ],
+   "size": [
+    420,
+    680
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "motion",
+     "type": "JOINTED_DOLL_MOTION",
+     "link": 15
+    },
+    {
+     "name": "show",
+     "type": "COMBO,STRING,INT",
+     "link": 18,
+     "widget": {
+      "name": "show"
+     }
+    },
+    {
+     "name": "style",
+     "type": "COMBO,STRING,INT",
+     "link": 19,
+     "widget": {
+      "name": "style"
+     }
+    },
+    {
+     "name": "body",
+     "type": "COMBO,STRING,INT",
+     "link": 20,
+     "widget": {
+      "name": "body"
+     }
+    },
+    {
+     "name": "skin_color",
+     "type": "COMBO,STRING,INT",
+     "link": 21,
+     "widget": {
+      "name": "skin_color"
+     }
+    },
+    {
+     "name": "clothes",
+     "type": "BOOLEAN",
+     "link": 23,
+     "widget": {
+      "name": "clothes"
+     }
+    },
+    {
+     "name": "background",
+     "type": "COMBO,STRING,INT",
+     "link": 24,
+     "widget": {
+      "name": "background"
+     }
+    },
+    {
+     "name": "people",
+     "type": "STRING",
+     "link": 25,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JointedDollVideo"
+   },
+   "widgets_values": [
+    "female",
+    true,
+    "white",
+    "studio",
+    true,
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "athletic",
+    "everybody"
+   ],
+   "widgets_values_named": {
+    "body": "female",
+    "clothes": true,
+    "skin_color": "white",
+    "background": "studio",
+    "steady_motion": true,
+    "person_1_body": "same",
+    "person_1_color": "same",
+    "person_2_body": "same",
+    "person_2_color": "same",
+    "person_3_body": "same",
+    "person_3_color": "same",
+    "person_4_body": "same",
+    "person_4_color": "same",
+    "person_5_body": "same",
+    "person_5_color": "same",
+    "person_6_body": "same",
+    "person_6_color": "same",
+    "style": "athletic",
+    "show": "everybody"
+   },
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2200,
+    80
+   ],
+   "size": [
+    520,
+    760
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "JointedDoll",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "JointedDoll",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  },
+  {
+   "id": 20,
+   "type": "MarkdownNote",
+   "pos": [
+    680,
+    640
+   ],
+   "size": [
+    460,
+    760
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## For RunningHub\n\nThe first column holds everything an app can offer to its users. These are standard ComfyUI nodes, because RunningHub shows only those when an app is published. All of them have a default: a video is enough to run.\n\nBefore publishing pick the three models from RunningHub's own library. An app needs no model choice.\n\n| Model | Node |\n|---|---|\n| sam3.1_multiplex_fp16 | SAM 3.1 |\n| sam_3d_body_dinov3_bf16 | SAM 3D Body |\n| moge_2_vitl_normal_fp16 | MoGe |\n\n## How to use\n\n**Colors have one number everywhere:** 1 pink, 2 yellow, 3 green, 4 blue, 5 orange, 6 purple.\n\n**Skin color** is the color of everybody (0 = white).\n\n**People** marks single persons, from left to right at the start of the video: `1, 2, 3` makes the first pink, the second yellow, the third green. 0 = no mark. A body can stand with it: `male 1, female 2`.\n\n**Show** = 0: everybody. 1 to 6: only the person marked with this color. 7: only the lead, found by itself: whoever is biggest, most central and longest in view over the whole clip.\n\n**Only one person:** if you can count her at the start, one run is enough: second from the left = People `0, 4` and Show 4. If the group starts close together, run once with People `1, 2, 3, 4, 5, 6`, see which color she has, then run again with this number in Show. RunningHub does not keep the poses between two runs, so do the first run on a short piece in which she can be seen.\n\nThe run stops at once with a message if People or Show uses the skin color, or if Show asks for a color nobody is marked with.\n\n**Length:** Trim with duration 0 = the whole video. If the video is very long, do not run it in one go: cut it into two or more pieces, run them one after the other and join the results.\n\n**Size:** the shape is that of your video. 1 is about 768 x 1368, 2 is 1080p.\n\n**Material for other models:** Background = 2 (green).\n"
+   ],
+   "widgets_values_named": {
+    "text": "## For RunningHub\n\nThe first column holds everything an app can offer to its users. These are standard ComfyUI nodes, because RunningHub shows only those when an app is published. All of them have a default: a video is enough to run.\n\nBefore publishing pick the three models from RunningHub's own library. An app needs no model choice.\n\n| Model | Node |\n|---|---|\n| sam3.1_multiplex_fp16 | SAM 3.1 |\n| sam_3d_body_dinov3_bf16 | SAM 3D Body |\n| moge_2_vitl_normal_fp16 | MoGe |\n\n## How to use\n\n**Colors have one number everywhere:** 1 pink, 2 yellow, 3 green, 4 blue, 5 orange, 6 purple.\n\n**Skin color** is the color of everybody (0 = white).\n\n**People** marks single persons, from left to right at the start of the video: `1, 2, 3` makes the first pink, the second yellow, the third green. 0 = no mark. A body can stand with it: `male 1, female 2`.\n\n**Show** = 0: everybody. 1 to 6: only the person marked with this color. 7: only the lead, found by itself: whoever is biggest, most central and longest in view over the whole clip.\n\n**Only one person:** if you can count her at the start, one run is enough: second from the left = People `0, 4` and Show 4. If the group starts close together, run once with People `1, 2, 3, 4, 5, 6`, see which color she has, then run again with this number in Show. RunningHub does not keep the poses between two runs, so do the first run on a short piece in which she can be seen.\n\nThe run stops at once with a message if People or Show uses the skin color, or if Show asks for a color nobody is marked with.\n\n**Length:** Trim with duration 0 = the whole video. If the video is very long, do not run it in one go: cut it into two or more pieces, run them one after the other and join the results.\n\n**Size:** the shape is that of your video. 1 is about 768 x 1368, 2 is 1080p.\n\n**Material for other models:** Background = 2 (green).\n"
+   },
+   "title": "Read me"
+  },
+  {
+   "id": 21,
+   "type": "PrimitiveFloat",
+   "pos": [
+    0,
+    930
+   ],
+   "size": [
+    600,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveFloat",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1.0
+   ],
+   "widgets_values_named": {
+    "value": 1.0
+   },
+   "title": "Size: 1 = 768p, 2 = 1080p",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 22,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    1708
+   ],
+   "size": [
+    600,
+    86
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 0,
+    "control_after_generate": "fixed"
+   },
+   "title": "Show: 0 all, 1 pink, 2 yellow, 3 green, 4 blue, 5 orange, 6 purple, 7 lead",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 23,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    1040
+   ],
+   "size": [
+    600,
+    86
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 1,
+    "control_after_generate": "fixed"
+   },
+   "title": "Style: 1 athletic, 2 shell, 3 classic",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 24,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    1176
+   ],
+   "size": [
+    600,
+    86
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 1,
+    "control_after_generate": "fixed"
+   },
+   "title": "Body: 1 female, 2 male, 3 neutral",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 25,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    1422
+   ],
+   "size": [
+    600,
+    86
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 0,
+    "control_after_generate": "fixed"
+   },
+   "title": "Skin color: 0 white 1 pink 2 yellow 3 green 4 blue 5 orange 6 purple 7 gray 8 silver",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 26,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    0,
+    1980
+   ],
+   "size": [
+    600,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "person"
+   ],
+   "widgets_values_named": {
+    "value": "person"
+   },
+   "title": "What to look for: person, cat, dog ...",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 27,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    0,
+    1312
+   ],
+   "size": [
+    600,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveBoolean",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    true
+   ],
+   "widgets_values_named": {
+    "value": true
+   },
+   "title": "Clothes: true = clothed, false = bare (no effect on shell)",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 28,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    1844
+   ],
+   "size": [
+    600,
+    86
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 1,
+    "control_after_generate": "fixed"
+   },
+   "title": "Background: 1 studio, 2 green, 3 blue, 4 black, 5 white, 6 gray",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 29,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    0,
+    1558
+   ],
+   "size": [
+    600,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "value": ""
+   },
+   "title": "People, left to right, color by number: 1, 2, 3 (empty = all in skin color)",
+   "color": "#232",
+   "bgcolor": "#353"
+  }
+ ],
+ "links": [
+  [
+   1,
+   5,
+   1,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   7,
+   0,
+   11,
+   0,
+   "MOGE_MODEL"
+  ],
+  [
+   3,
+   11,
+   0,
+   12,
+   0,
+   "MOGE_GEOMETRY"
+  ],
+  [
+   4,
+   1,
+   0,
+   2,
+   0,
+   "VIDEO"
+  ],
+  [
+   5,
+   2,
+   0,
+   3,
+   0,
+   "VIDEO"
+  ],
+  [
+   6,
+   3,
+   0,
+   4,
+   0,
+   "VIDEO"
+  ],
+  [
+   7,
+   4,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   10,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   17,
+   0,
+   11,
+   1,
+   "IMAGE"
+  ],
+  [
+   10,
+   2,
+   0,
+   13,
+   0,
+   "VIDEO"
+  ],
+  [
+   11,
+   5,
+   0,
+   13,
+   1,
+   "MODEL"
+  ],
+  [
+   12,
+   8,
+   0,
+   13,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   6,
+   0,
+   13,
+   3,
+   "SAM3D_BODY_MODEL"
+  ],
+  [
+   14,
+   12,
+   0,
+   13,
+   4,
+   "FLOAT"
+  ],
+  [
+   15,
+   13,
+   0,
+   14,
+   0,
+   "JOINTED_DOLL_MOTION"
+  ],
+  [
+   16,
+   14,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ],
+  [
+   17,
+   21,
+   0,
+   13,
+   5,
+   "FLOAT"
+  ],
+  [
+   18,
+   22,
+   0,
+   14,
+   1,
+   "INT"
+  ],
+  [
+   19,
+   23,
+   0,
+   14,
+   2,
+   "INT"
+  ],
+  [
+   20,
+   24,
+   0,
+   14,
+   3,
+   "INT"
+  ],
+  [
+   21,
+   25,
+   0,
+   14,
+   4,
+   "INT"
+  ],
+  [
+   22,
+   26,
+   0,
+   8,
+   1,
+   "STRING"
+  ],
+  [
+   23,
+   27,
+   0,
+   14,
+   5,
+   "BOOLEAN"
+  ],
+  [
+   24,
+   28,
+   0,
+   14,
+   6,
+   "INT"
+  ],
+  [
+   25,
+   29,
+   0,
+   14,
+   7,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1  Inputs for the app",
+   "bounding": [
+    -20,
+    0,
+    640,
+    2130
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2  Models",
+   "bounding": [
+    660,
+    0,
+    500,
+    2130
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3  What to look for, camera angle",
+   "bounding": [
+    1200,
+    0,
+    440,
+    2130
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4  Motion and doll",
+   "bounding": [
+    1680,
+    0,
+    460,
+    2130
+   ],
+   "color": "#8a4f9e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5  Result",
+   "bounding": [
+    2180,
+    0,
+    560,
+    2130
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.5,
+   "offset": [
+    60,
+    60
+   ]
+  }
+ },
+ "version": 0.4
+}

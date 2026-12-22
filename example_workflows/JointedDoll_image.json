@@ -1,0 +1,879 @@
+{
+ "id": "45f9f83c-747c-52f5-9584-d954aff5557f",
+ "revision": 0,
+ "last_node_id": 20,
+ "last_link_id": 15,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    80
+   ],
+   "size": [
+    400,
+    800
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "",
+    "upload": "image"
+   },
+   "title": "Load your image",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 4,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    0,
+    940
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5,
+      8,
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "area",
+    1.0,
+    8
+   ],
+   "widgets_values_named": {
+    "upscale_method": "area",
+    "megapixels": 1.0,
+    "resolution_steps": 8
+   },
+   "title": "Working size = output size",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 5,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    480,
+    80
+   ],
+   "size": [
+    460,
+    150
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "sam3.1_multiplex_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+      "directory": "checkpoints"
+     }
+    ]
+   },
+   "widgets_values": [
+    "sam3.1_multiplex_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+   },
+   "title": "SAM 3.1: finds and follows people",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 6,
+   "type": "SAM3DBody_Loader",
+   "pos": [
+    480,
+    290
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "sam3d_body_model",
+     "type": "SAM3D_BODY_MODEL",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SAM3DBody_Loader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "sam_3d_body_dinov3_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/sam-3d-body/resolve/main/detection/sam_3d_body_dinov3_bf16.safetensors",
+      "directory": "detection"
+     }
+    ]
+   },
+   "widgets_values": [
+    "sam_3d_body_dinov3_bf16.safetensors"
+   ],
+   "widgets_values_named": {
+    "model_file": "sam_3d_body_dinov3_bf16.safetensors"
+   },
+   "title": "SAM 3D Body: 3D pose of each person",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 7,
+   "type": "LoadMoGeModel",
+   "pos": [
+    480,
+    460
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MOGE_MODEL",
+     "type": "MOGE_MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadMoGeModel",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "moge_2_vitl_normal_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+      "directory": "geometry_estimation"
+     }
+    ]
+   },
+   "widgets_values": [
+    "moge_2_vitl_normal_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "model_name": "moge_2_vitl_normal_fp16.safetensors"
+   },
+   "title": "MoGe: camera angle",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 8,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1020,
+    80
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "person"
+   ],
+   "widgets_values_named": {
+    "text": "person"
+   },
+   "title": "What to look for"
+  },
+  {
+   "id": 9,
+   "type": "SAM3_VideoTrack",
+   "pos": [
+    1020,
+    250
+   ],
+   "size": [
+    400,
+    230
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "initial_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 7,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "track_data",
+     "type": "SAM3_TRACK_DATA",
+     "links": [
+      11,
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SAM3_VideoTrack",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0.5,
+    20,
+    1
+   ],
+   "widgets_values_named": {
+    "detection_threshold": 0.5,
+    "max_objects": 20,
+    "detect_interval": 1
+   },
+   "title": "Find people"
+  },
+  {
+   "id": 11,
+   "type": "MoGeInference",
+   "pos": [
+    1020,
+    540
+   ],
+   "size": [
+    400,
+    240
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "moge_model",
+     "type": "MOGE_MODEL",
+     "link": 2
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "moge_geometry",
+     "type": "MOGE_GEOMETRY",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MoGeInference",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    9,
+    0,
+    1,
+    true,
+    true,
+    3
+   ],
+   "widgets_values_named": {
+    "resolution_level": 9,
+    "fov_x_degrees": 0,
+    "batch_size": 1,
+    "force_projection": true,
+    "apply_mask": true,
+    "refine_steps": 3
+   }
+  },
+  {
+   "id": 12,
+   "type": "MoGeGeometryToFOV",
+   "pos": [
+    1020,
+    840
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "moge_geometry",
+     "type": "MOGE_GEOMETRY",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "fov",
+     "type": "FLOAT",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "focal_pixels",
+     "type": "FLOAT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MoGeGeometryToFOV",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "vertical",
+    "degrees"
+   ],
+   "widgets_values_named": {
+    "axis": "vertical",
+    "unit": "degrees"
+   }
+  },
+  {
+   "id": 13,
+   "type": "SAM3DBody_Predict",
+   "pos": [
+    1500,
+    80
+   ],
+   "size": [
+    420,
+    220
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sam3d_body_model",
+     "type": "SAM3D_BODY_MODEL",
+     "link": 9
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "track_data",
+     "type": "SAM3_TRACK_DATA",
+     "link": 11,
+     "shape": 7
+    },
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "fov",
+     "type": "FLOAT",
+     "link": 12,
+     "widget": {
+      "name": "fov"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mhr_pose_data",
+     "type": "MHR_POSE_DATA",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SAM3DBody_Predict",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    true,
+    0,
+    64
+   ],
+   "widgets_values_named": {
+    "run_hand_refinement": true,
+    "fov": 0,
+    "batch_size": 64
+   }
+  },
+  {
+   "id": 14,
+   "type": "JointedDollRender",
+   "pos": [
+    1500,
+    360
+   ],
+   "size": [
+    420,
+    720
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pose_data",
+     "type": "MHR_POSE_DATA",
+     "link": 13
+    },
+    {
+     "name": "track_data",
+     "type": "SAM3_TRACK_DATA",
+     "link": 14,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      15
+     ]
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JointedDollRender"
+   },
+   "widgets_values": [
+    "female",
+    true,
+    "white",
+    "studio",
+    true,
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "athletic",
+    "everybody"
+   ],
+   "widgets_values_named": {
+    "body": "female",
+    "clothes": true,
+    "skin_color": "white",
+    "background": "studio",
+    "steady_motion": true,
+    "person_1_body": "same",
+    "person_1_color": "same",
+    "person_2_body": "same",
+    "person_2_color": "same",
+    "person_3_body": "same",
+    "person_3_color": "same",
+    "person_4_body": "same",
+    "person_4_color": "same",
+    "person_5_body": "same",
+    "person_5_color": "same",
+    "person_6_body": "same",
+    "person_6_color": "same",
+    "style": "athletic",
+    "show": "everybody"
+   },
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 16,
+   "type": "SaveImage",
+   "pos": [
+    2000,
+    80
+   ],
+   "size": [
+    520,
+    700
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 15
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "JointedDoll"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "JointedDoll"
+   }
+  },
+  {
+   "id": 20,
+   "type": "MarkdownNote",
+   "pos": [
+    480,
+    640
+   ],
+   "size": [
+    460,
+    760
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## Models\n\n| File | Folder | Size |\n|---|---|---|\n| [sam3.1_multiplex_fp16.safetensors](https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors) | `models/checkpoints` | 1.6 GB |\n| [sam_3d_body_dinov3_bf16.safetensors](https://huggingface.co/Comfy-Org/sam-3d-body/resolve/main/detection/sam_3d_body_dinov3_bf16.safetensors) | `models/detection` | 2.6 GB |\n| [moge_2_vitl_normal_fp16.safetensors](https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors) | `models/geometry_estimation` | 0.6 GB |\n\nAny other version of a file works too: pick it in its loader.\n\n## How to use\n\n1. Load your image.\n2. Choose style, body, clothes, skin color and background in **Jointed Doll Render**.\n3. Run.\n\n**Skin color** is the color of everybody.\n\n**Mark single persons:** give person_1, person_2 ... an own color. They are counted from left to right in the picture. The skin color is not offered there.\n\n**Only one person:** mark her with a color and choose the same color in `show`. If you are not sure, mark all of them, run once, see which color she has, then choose it in `show` and run again.\n\n**Only the lead:** `show` = lead finds her by itself: whoever is biggest and most central.\n\n**Size:** 1.0 megapixels is about 768 x 1368. Use 2.0 for 1080p.\n\nEverybody in the picture becomes a doll, up to `max_objects`."
+   ],
+   "widgets_values_named": {
+    "text": "## Models\n\n| File | Folder | Size |\n|---|---|---|\n| [sam3.1_multiplex_fp16.safetensors](https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors) | `models/checkpoints` | 1.6 GB |\n| [sam_3d_body_dinov3_bf16.safetensors](https://huggingface.co/Comfy-Org/sam-3d-body/resolve/main/detection/sam_3d_body_dinov3_bf16.safetensors) | `models/detection` | 2.6 GB |\n| [moge_2_vitl_normal_fp16.safetensors](https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors) | `models/geometry_estimation` | 0.6 GB |\n\nAny other version of a file works too: pick it in its loader.\n\n## How to use\n\n1. Load your image.\n2. Choose style, body, clothes, skin color and background in **Jointed Doll Render**.\n3. Run.\n\n**Skin color** is the color of everybody.\n\n**Mark single persons:** give person_1, person_2 ... an own color. They are counted from left to right in the picture. The skin color is not offered there.\n\n**Only one person:** mark her with a color and choose the same color in `show`. If you are not sure, mark all of them, run once, see which color she has, then choose it in `show` and run again.\n\n**Only the lead:** `show` = lead finds her by itself: whoever is biggest and most central.\n\n**Size:** 1.0 megapixels is about 768 x 1368. Use 2.0 for 1080p.\n\nEverybody in the picture becomes a doll, up to `max_objects`."
+   },
+   "title": "Read me"
+  }
+ ],
+ "links": [
+  [
+   1,
+   5,
+   1,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   7,
+   0,
+   11,
+   0,
+   "MOGE_MODEL"
+  ],
+  [
+   3,
+   11,
+   0,
+   12,
+   0,
+   "MOGE_GEOMETRY"
+  ],
+  [
+   4,
+   1,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   4,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   5,
+   0,
+   9,
+   1,
+   "MODEL"
+  ],
+  [
+   7,
+   8,
+   0,
+   9,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   4,
+   0,
+   11,
+   1,
+   "IMAGE"
+  ],
+  [
+   9,
+   6,
+   0,
+   13,
+   0,
+   "SAM3D_BODY_MODEL"
+  ],
+  [
+   10,
+   4,
+   0,
+   13,
+   1,
+   "IMAGE"
+  ],
+  [
+   11,
+   9,
+   0,
+   13,
+   2,
+   "SAM3_TRACK_DATA"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   4,
+   "FLOAT"
+  ],
+  [
+   13,
+   13,
+   0,
+   14,
+   0,
+   "MHR_POSE_DATA"
+  ],
+  [
+   14,
+   9,
+   0,
+   14,
+   1,
+   "SAM3_TRACK_DATA"
+  ],
+  [
+   15,
+   14,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1  Input",
+   "bounding": [
+    -20,
+    0,
+    440,
+    1460
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2  Models",
+   "bounding": [
+    460,
+    0,
+    500,
+    1460
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3  People and camera",
+   "bounding": [
+    1000,
+    0,
+    440,
+    1460
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4  Pose and doll",
+   "bounding": [
+    1480,
+    0,
+    460,
+    1460
+   ],
+   "color": "#8a4f9e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5  Result",
+   "bounding": [
+    1980,
+    0,
+    560,
+    1460
+   ],
+   "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.5,
+   "offset": [
+    60,
+    60
+   ]
+  }
+ },
+ "version": 0.4
+}
