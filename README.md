@@ -4,6 +4,15 @@ English | [简体中文](README.zh-CN.md)
 
 Turns the people in a video or picture into ball-jointed dolls. Video in, finished doll film out, with the sound of the original.
 
+[![A dance and the same dance with dolls](docs/images/dance.webp)](docs/images/JointedDoll_dance.mp4)
+
+*Left: the original. Right: the result, style shell, everybody marked with an own color. Click for the whole clip with sound.*
+
+![A picture and the same pose in two styles](docs/images/picture.jpg)
+
+*A picture works too: original, style athletic, style shell.*
+
+
 | Node | What it does |
 |---|---|
 | **Jointed Doll Motion** | video -> motion. Finds, follows and poses everybody, part by part |
@@ -29,6 +38,8 @@ ComfyUI must have the built-in SAM 3D Body nodes; 0.47 or newer is recommended (
 | steady_motion | removes jitter, repairs limbs that jump while hidden |
 | people | only for a text window of your own (as in the -RH workflow) instead of person_1 ...: one line, from left to right, color as number or name, body, or both: `1, 2, 3` or `male blue, female pink, same` |
 | person_1 ... person_6 body / color | an own body for one person, or a color that marks her: pink, yellow, green, blue, orange, purple. Counted from left to right at the start (people who come in later follow, short visits come last); `same` = like everybody |
+
+![The nine colors](docs/images/colors.jpg)
 
 **One person only.** Mark her with a color and choose the same color in `show`. If you can count her at the start, one run is enough. If the group starts close together, mark all of them, run once, see which color she has, choose it in `show` and run again; the second run needs no new poses. She keeps the color she is marked with. Two people with the same mark both stay.
 
@@ -75,6 +86,9 @@ Any other version of these files works; pick it in the loader.
 - `doll/`: the picture. `pipeline` (order of work) -> `people` (read data), `presence` (who is really there, numbering), `identity` (who comes back), `lead` (the one person to show), `steady` (motion), `apart` (nobody inside somebody else), `pose` (skeleton), `rest` (which way is up if nobody stands), `ground` (floor), `horizon` (studio wall), `color`, `shade` + `raster` (light), `backdrop`.
 
 Modules never call each other except through `make` and `pipeline`. `tests/check.py` (picture) and `tests/check_long.py` (whole videos) verify that and the output.
+
+## Reference pictures
+`reference_images/` holds front, side and back of two dolls in one picture each: `JointedDoll_reference_athletic.png` and `JointedDoll_reference_shell.png`. Use them as reference pictures in a video model such as MiniMax H3, which then copies the original video with this doll. That is a second way to a doll film; it needs more hardware, more time and a written prompt, and it follows the motion less exactly than these nodes.
 
 ## License and credits
 Code: AGPL-3.0-or-later with an attribution term, Copyright (C) 2026 YJ. The doll models keep the license of their authors (CC BY 4.0):

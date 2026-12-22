@@ -4,6 +4,15 @@
 
 把视频或图片里的人变成球关节人偶。放进一段视频，直接出成片，带原来的声音。
 
+[![原片和人偶成片对比](docs/images/dance.webp)](docs/images/JointedDoll_dance.mp4)
+
+*左边是原片，右边是成片：shell 款，每人标一个颜色。点图看带声音的完整片段。*
+
+![同一个姿势的两款人偶](docs/images/picture.jpg)
+
+*图片也可以：原图、athletic 款、shell 款。*
+
+
 | 节点 | 作用 |
 |---|---|
 | **Jointed Doll Motion** | 视频 → 动作。一段一段地找人、跟人、算姿势 |
@@ -29,6 +38,8 @@ ComfyUI 需要自带 SAM 3D Body 节点；建议 0.47 或更新（0.45 以前会
 | steady_motion | 去抖动，修正被挡住时乱跳的手脚 |
 | people | 只给自己接文字窗口用（像 -RH 工作流那样），代替 person_1 那几栏：一行写完，从左到右，颜色写号码或名字，也可以写身材：`1, 2, 3` 或 `male blue, female pink, same` |
 | person_1 ... person_6 body / color | 单独给某个人换身材，或者标一个颜色：粉、黄、绿、天蓝、橙、紫。按开头从左到右数（后来的人往后排，只闪过一下的排最后）；`same` 表示跟大家一样 |
+
+![九种颜色](docs/images/colors.jpg)
 
 **只要其中一个人。** 给这个人标一个颜色，再在 `show` 里选同一个颜色。开头能数清楚的，一遍就出。开头扎堆的，先把每个人都标上颜色跑一遍，看清要的人是什么颜色，再在 `show` 里选它跑第二遍；第二遍不用重新算动作。留下来的人保持标的颜色。两个人标同一个颜色，就两个都留。
 
@@ -67,6 +78,9 @@ ComfyUI 需要自带 SAM 3D Body 节点；建议 0.47 或更新（0.45 以前会
 | moge_2_vitl_normal_fp16.safetensors | models/geometry_estimation | https://huggingface.co/Comfy-Org/MoGe | 0.6 GB | 可选（镜头角度）；没有就删掉 MoGe 节点，fov 留 0 |
 
 这些文件的其他版本也能用，在加载节点里选就行。
+
+## 人偶参考图
+`reference_images/` 里有两款人偶的三视图，正面、侧面、背面拼在一张图里：`JointedDoll_reference_athletic.png` 和 `JointedDoll_reference_shell.png`。可以拿去当 MiniMax H3 这类视频模型的参考图，让模型照着原片用这个人偶复刻。这是做人偶视频的另一种方法：更吃硬件，更花时间，还要写提示词，动作也没有本节点跟得准。
 
 ## 许可证和署名
 代码：AGPL-3.0-or-later，附加署名条款，Copyright (C) 2026 YJ。人偶模型沿用原作者的许可（CC BY 4.0）：
