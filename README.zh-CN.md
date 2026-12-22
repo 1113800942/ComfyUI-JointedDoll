@@ -6,7 +6,11 @@
 
 [![原片和人偶成片对比](docs/images/dance.webp)](docs/images/JointedDoll_dance.mp4)
 
-*左边是原片，右边是成片：shell 款，每人标一个颜色。点图看带声音的完整片段。*
+*上面是原片，下面是成片：shell 款，每人标一个颜色。点图看带声音的完整片段。*
+
+[![单人原片和人偶成片对比](docs/images/solo.webp)](docs/images/JointedDoll_solo.mp4)
+
+*单人，shell 款，白色。点图看带声音的完整片段。*
 
 ![同一个姿势的两款人偶](docs/images/picture.jpg)
 

@@ -6,7 +6,11 @@ Turns the people in a video or picture into ball-jointed dolls. Video in, finish
 
 [![A dance and the same dance with dolls](docs/images/dance.webp)](docs/images/JointedDoll_dance.mp4)
 
-*Left: the original. Right: the result, style shell, everybody marked with an own color. Click for the whole clip with sound.*
+*Above: the original. Below: the result, style shell, everybody marked with an own color. Click for the whole clip with sound.*
+
+[![One dancer and the same dance with a doll](docs/images/solo.webp)](docs/images/JointedDoll_solo.mp4)
+
+*One person, style shell, white. Click for the whole clip with sound.*
 
 ![A picture and the same pose in two styles](docs/images/picture.jpg)
 
